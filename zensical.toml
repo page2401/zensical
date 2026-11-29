@@ -1,0 +1,86 @@
+[project]
+site_url = "https://page.2401.xyz/zensical/"
+site_name = "Zensical 0.1 (Rust) 基准实测子站"
+site_description = "Material for MkDocs 团队新一代 Rust 静态文档引擎 Zensical 0.1.4 + zensical-ui 0.0.44 基准实测子站"
+repo_url = "https://github.com/page2401/zensical"
+repo_name = "page2401/zensical"
+edit_uri = "edit/main/docs/"
+use_directory_urls = true
+
+nav = [
+  { "00. 概览与版本档案" = "index.md" },
+  { "01. 专属标注与元数据" = "01-annotations.md" },
+  { "02. 流程图与时序图" = "02-diagrams.md" },
+  { "03. 数学公式排版" = "03-math.md" },
+  { "04. 目录结构与路由取舍" = ["04-directory/index.md", { "嵌套子章节 (nested)" = [{ "嵌套子页 A：排序前缀与 URL 纯净度权衡" = "04-directory/nested/01-order-and-url.md" }, { "嵌套子页 B：多级子目录与侧边栏同步机制" = "04-directory/nested/02-sidebar-sync.md" }] }] },
+  { "05. 高阶代码块与语法高亮" = "05-code-blocks.md" },
+]
+
+extra_css = [
+  "stylesheets/katex.min.css",
+  "stylesheets/extra.css",
+]
+
+extra_javascript = [
+  "javascripts/katex.min.js",
+  "javascripts/auto-render.min.js",
+  "javascripts/mermaid.min.js",
+  "javascripts/zensical-init.js",
+]
+
+[project.theme]
+variant = "modern"
+custom_dir = "overrides"
+language = "zh"
+font = false
+features = [
+  "navigation.instant",
+  "navigation.indexes",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.top",
+  "navigation.footer",
+  "content.code.copy",
+  "content.code.annotate",
+  "content.tabs.link",
+  "search.highlight",
+]
+
+[project.theme.icon]
+logo = "lucide/zap"
+repo = "fontawesome/brands/github"
+
+[project.theme.icon.admonition]
+important = "lucide/badge-alert"
+caution = "lucide/alert-octagon"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+toggle = { icon = "lucide/sun", name = "切换至深色模式" }
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "indigo"
+accent = "indigo"
+toggle = { icon = "lucide/moon", name = "切换至浅色模式" }
+
+[project.markdown_extensions]
+tables = {}
+admonition = {}
+attr_list = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.quotes.callouts = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "zensical-mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.arithmatex.generic = true
